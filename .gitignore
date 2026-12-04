@@ -1,0 +1,16 @@
+# Calculator ROM images are TI's copyrighted code: never commit them
+*.rom
+# local backups, screenshots, scratch output
+backup/
+*.png
+ls.txt
+__pycache__/
+# build output
+addon/bin/
+addon/obj/
+addon/src/capnhook.h
+programs/*.8xp
+tests/out*/
+dist/
+deps/
+emu/

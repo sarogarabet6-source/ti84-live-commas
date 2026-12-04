@@ -1,0 +1,101 @@
+ClrHome
+Output(1,1,"LIVE CALC   [MODE]=quit")
+" "->Str5
+" "->Str6
+2->Y
+0->H
+0->Z
+0->G
+Repeat G=22
+Repeat G
+getKey->G
+End
+int(G/10)->R
+G-10R->C
+"?"->Str7
+If R>=7 and R<=9 and C>=2 and C<=4
+sub("123456789",3(9-R)+C-1,1)->Str7
+If C=5 and R>=5 and R<=9
+sub("^/*-+",R-4,1)->Str7
+If G=102
+"0"->Str7
+If G=103
+"."->Str7
+If G=104
+"~"->Str7
+If G=63
+"("->Str7
+If G=64
+")"->Str7
+If Str7!="?" and length(Str5)<18
+Then
+If H and length(Str5)=1 and inString("^/*-+",Str7)
+Str5+"Ans"->Str5
+Str5+Str7->Str5
+End
+If G=23 and length(Str5)>1
+sub(Str5,1,length(Str5)-1)->Str5
+If G=45
+Then
+If length(Str5)=1
+Then
+ClrHome
+Output(1,1,"LIVE CALC   [MODE]=quit")
+2->Y
+End
+" "->Str5
+End
+" "->Str6
+Str5+" "->Str8
+length(Str5)->M
+2->P
+While P<=M
+sub(Str8,P,1)->Str7
+If Str7="."
+Then
+Str6+"."->Str6
+P+1->P
+While inString("0123456789",sub(Str8,P,1))
+Str6+sub(Str8,P,1)->Str6
+P+1->P
+End
+Else
+If inString("0123456789",Str7)
+Then
+P->S
+While inString("0123456789",sub(Str8,P,1))
+P+1->P
+End
+For(J,S,P-1)
+Str6+sub(Str8,J,1)->Str6
+P-1-J->W
+If W>0 and not(fPart(W/3))
+Str6+","->Str6
+End
+Else
+Str6+Str7->Str6
+P+1->P
+End
+End
+End
+Output(Y,1,Str6+"   ")
+If G=105 and length(Str5)>1
+Then
+Z
+expr(sub(Str5,2,length(Str5)-1))->Z
+prgmCOMMA
+Output(Y+1,max(1,27-length(Str1)),Str1)
+1->H
+" "->Str5
+Y+2->Y
+If Y>9
+Then
+ClrHome
+Output(1,1,"LIVE CALC   [MODE]=quit")
+Output(2,1,Str6)
+Output(3,max(1,27-length(Str1)),Str1)
+4->Y
+End
+End
+End
+ClrHome

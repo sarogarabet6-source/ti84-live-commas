@@ -1,0 +1,17 @@
+[
+ ("install", ["action|launch"], 1500),
+ ("typed", ["clear"] + list("1234567"), 300),
+ ("plus", ["+"] + list("8000"), 300),
+ ("enter", ["enter"], 800),
+ ("decimal", list("98765.4321"), 300),
+ ("enter2", ["enter"], 800),
+ ("mid-del", ["clear"] + list("123456") + ["left"] * 3 + ["del"], 300),
+ ("ins-mode", ["2nd", "del", "9"], 300),
+ ("enter3", ["enter"], 800),
+ ("list", ["clear", "2nd", "(", "1", ",", "2", "3", "4", "5", "2nd", ")"], 300),
+ ("list-enter", ["enter"], 800),
+ ("long", ["clear"] + list("12345678901234"), 300),
+ ("long-enter", ["enter"], 800),
+ ("off", ["action|launch"], 1500),
+ ("off-typed", ["clear"] + list("1234567"), 300),
+]

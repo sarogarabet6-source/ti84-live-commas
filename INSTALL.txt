@@ -1,0 +1,46 @@
+ti84-live-commas: commas while you type on a TI-84 Plus CE
+==========================================================
+
+What you get
+------------
+COMMAKEY.8xp   Shows thousands separators while you type on the home screen
+               (1234567 appears as 1,234,567). They are removed when you press
+               ENTER, so your answers are never affected.
+LIVECALC.8xp   TI-BASIC version: a calculator screen with live commas.
+               Works on any OS, nothing else needed.
+COMMA.8xp      TI-BASIC: formats Ans with commas, e.g. 1234567:prgmCOMMA.
+CAPNHOOK.8xv   Hook manager library that COMMAKEY needs.
+clibs.8xg      The standard CE C libraries (LibLoad etc.) that COMMAKEY needs.
+
+Requirements
+------------
+- TI-84 Plus CE or TI-83 Premium CE.
+- COMMAKEY needs OS 5.4 or older. Check with 2nd MEM (+), then 1:About.
+  OS 5.5 and newer block assembly/C programs unless you use arTIfiCE
+  (https://yvantt.github.io/arTIfiCE/). LIVECALC and COMMA work on any OS.
+- TI Connect CE (free, from education.ti.com) to send files to the calculator.
+
+Install
+-------
+1. Connect the calculator with its USB cable and open TI Connect CE.
+2. Drag these files onto the calculator in TI Connect CE:
+     clibs.8xg, CAPNHOOK.8xv, COMMAKEY.8xp
+   (Optional: LIVECALC.8xp and COMMA.8xp.)
+   If you already have the CE libraries or CAPNHOOK installed, you can skip them.
+3. On the calculator: press PRGM, choose COMMAKEY, press ENTER.
+   It says "Live commas: ON". Press any key.
+4. Type a number on the home screen: the commas appear as you type.
+
+To turn it off, run COMMAKEY again (it says "Live commas: OFF").
+After a RAM reset, run it again to turn it back on.
+
+Good to know
+------------
+- MathPrint mode (the default) handles every edit. In Classic mode the commas
+  update when you type at the end of a number; after editing in the middle they
+  catch up the next time you type at the end. Answers are always correct.
+- In lists, a separator can look like the list comma: {1,2345} shows as
+  {1,2,345}. The value is still {1 2345}.
+- Answers are shown without commas. For commas in answers, also install
+  COMMAS from https://github.com/commandz0/commas (works best in Classic mode).
+- If something looks wrong, run COMMAKEY again to turn it off.

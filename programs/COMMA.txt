@@ -1,0 +1,37 @@
+Ans->X
+X<0->N
+abs(X)->X
+iPart(X)->I
+fPart(X)->F
+"0123456789"->Str0
+" "->Str1
+0->C
+Repeat I<1
+round(10fPart(I/10),0)->D
+iPart(I/10)->I
+If C=3
+Then
+","+Str1->Str1
+0->C
+End
+sub(Str0,D+1,1)+Str1->Str1
+C+1->C
+End
+If length(Str1)=1
+"0 "->Str1
+sub(Str1,1,length(Str1)-1)->Str1
+If F>0
+Then
+Str1+"."->Str1
+0->K
+Repeat F=0 or K>=10
+10F->F
+iPart(F)->D
+F-D->F
+Str1+sub(Str0,D+1,1)->Str1
+K+1->K
+End
+End
+If N
+"-"+Str1->Str1
+Str1

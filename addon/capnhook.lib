@@ -1,0 +1,17 @@
+	library	CAPNHOOK, 1
+
+	export	hook_Sync
+	export	hook_Discard
+	export	hook_Install
+	export	hook_Uninstall
+	export	hook_SetPriority
+	export	hook_Enable
+	export	hook_Disable
+	export	hook_GetHook
+	export	hook_GetType
+	export	hook_GetPriority
+	export	hook_IsInstalled
+	export	hook_IsEnabled
+	export	hook_GetDescription
+	export	hook_CheckValidity
+	export	hook_Next

@@ -1,0 +1,58 @@
+name: Build calculator files
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to publish a release when a v* tag is pushed
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CE C/assembly toolchain (CEdev v15.0)
+        run: |
+          curl -sSfL https://github.com/CE-Programming/toolchain/releases/download/v15.0/CEdev-Linux.tar.gz | tar xz -C "$HOME"
+          echo "$HOME/CEdev/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch dependencies (capnhook, CE libraries)
+        run: |
+          mkdir -p deps
+          curl -sSfL -o addon/src/capnhook.h https://github.com/commandz0/capnhook/releases/download/v1.1/capnhook.h
+          curl -sSfL -o deps/CAPNHOOK.8xv  https://github.com/commandz0/capnhook/releases/download/v1.1/capnhook.8xv
+          curl -sSfL -o deps/clibs.8xg     https://github.com/CE-Programming/libraries/releases/download/v15.0/clibs.8xg
+
+      - name: Build COMMAKEY
+        run: make -C addon
+
+      - name: Build TI-BASIC programs
+        run: for f in programs/*.txt; do python3 ti84.py build "$f"; done
+
+      - name: Package
+        run: |
+          mkdir -p dist/ti84-live-commas
+          cp addon/bin/COMMAKEY.8xp programs/*.8xp deps/CAPNHOOK.8xv deps/clibs.8xg dist/ti84-live-commas/
+          cp INSTALL.txt THIRD_PARTY.md LICENSE dist/ti84-live-commas/
+          cd dist && zip -r ti84-live-commas.zip ti84-live-commas
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ti84-live-commas
+          path: dist/ti84-live-commas/
+          if-no-files-found: error
+
+      - name: Publish release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/ti84-live-commas.zip \
+            dist/ti84-live-commas/COMMAKEY.8xp \
+            --title "ti84-live-commas $GITHUB_REF_NAME" \
+            --notes-file INSTALL.txt
